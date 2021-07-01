@@ -3,7 +3,7 @@ from aws_cdk import (
 )
 
 from radar_cloud.network_stack import NetworkStack
-from radar_cloud.ec2_stack import EC2Stack
+from radar_cloud.web_stack import WebStack
 
 class RadarCloudStack(core.Stack):
 
@@ -12,4 +12,6 @@ class RadarCloudStack(core.Stack):
 
         props = {'namespace': 'NetworkStack '}
         network_stack = NetworkStack(self, "NetworkStack", props)
-        ec2_stack = EC2Stack(self, "EC2Stack", network_stack.outputs)
+
+        web_stack = WebStack(self, "WebStack", network_stack.outputs)
+        web_stack.add_dependency(network_stack)
