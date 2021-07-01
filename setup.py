@@ -13,7 +13,7 @@ setuptools.setup(
     long_description=long_description,
     long_description_content_type="text/markdown",
 
-    author="author",
+    author="Aura Herrera",
 
     package_dir={"": "radar_cloud"},
     packages=setuptools.find_packages(where="radar_cloud"),
