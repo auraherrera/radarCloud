@@ -20,7 +20,10 @@ class NetworkStack(core.NestedStack):
             )
         
         # This will export the VPC's ID in CloudFormation
-        core.CfnOutput(self, "vpcid", value=vpc.vpc_id)
+        core.CfnOutput(self, 
+            "vpcid", 
+            value=vpc.vpc_id
+        )
 
         self.output_props = props.copy()
         self.output_props['vpc'] = vpc
