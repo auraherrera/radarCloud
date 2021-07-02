@@ -94,7 +94,10 @@ class WebStack(core.NestedStack):
         s3_bucket.add_to_resource_policy(iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
             actions=["s3:*"],
-            resources=[s3_bucket.bucket_arn],
+            resources=[
+                s3_bucket.bucket_arn,
+                s3_bucket.arn_for_objects("*")
+                ],
             principals=[iam.ArnPrincipal(role.role_arn)],
             ))
 
