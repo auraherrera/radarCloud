@@ -86,7 +86,8 @@ class WebStack(core.NestedStack):
         # -- replication to another region
         # -- bucket removal_policy (retain or destroy)
         s3_bucket = _s3.Bucket(
-            self, "S3Bucket"
+            self, "S3Bucket",
+            block_public_access=_s3.BlockPublicAccess.BLOCK_ALL
             )
         
         # Allows access to the bucket from the web app instances
