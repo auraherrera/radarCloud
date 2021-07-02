@@ -9,7 +9,7 @@ setuptools.setup(
     name="radar_cloud",
     version="0.0.1",
 
-    description="An empty CDK Python app",
+    description="A RadarCloud CDK Python app",
     long_description=long_description,
     long_description_content_type="text/markdown",
 

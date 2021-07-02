@@ -8,8 +8,8 @@ class NetworkStack(core.NestedStack):
     def __init__(self, scope: core.Construct, construct_id: str, props, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
-        # Creating networking resources
-        # VPC, Subnets, Route Tables, Internet and NAT Gateways
+        # Creates network resources associated to the vpc
+        # including IGW and NATGW
         vpc = ec2.Vpc(
             self, "VPC",
             subnet_configuration=[
@@ -19,8 +19,11 @@ class NetworkStack(core.NestedStack):
                 ]
             )
         
-        # This will export the VPC's ID in CloudFormation
-        core.CfnOutput(self, "vpcid", value=vpc.vpc_id)
+        # Exports the vpc id as stack output
+        core.CfnOutput(self, 
+            "vpc_id", 
+            value=vpc.vpc_id
+        )
 
         self.output_props = props.copy()
         self.output_props['vpc'] = vpc
