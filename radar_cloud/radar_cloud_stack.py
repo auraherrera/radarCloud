@@ -4,6 +4,7 @@ from aws_cdk import (
 
 from radar_cloud.network_stack import NetworkStack
 from radar_cloud.web_stack import WebStack
+from radar_cloud.data_stack import DataStack
 
 class RadarCloudStack(core.Stack):
 
@@ -15,3 +16,6 @@ class RadarCloudStack(core.Stack):
 
         web_stack = WebStack(self, "WebStack", network_stack.outputs)
         web_stack.add_dependency(network_stack)
+
+        # data_stack = DataStack(self, "DataStack", network_stack.outputs)
+        # data_stack.add_dependency(network_stack)

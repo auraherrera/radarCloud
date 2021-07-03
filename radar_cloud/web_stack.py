@@ -12,6 +12,10 @@ class WebStack(core.NestedStack):
     def __init__(self, scope: core.Construct, construct_id: str, props, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
+        # Overall TBD: 
+        # -- Logs
+        # -- Metrics
+
         # Creates launch configuration instance profile for the asg
         role = iam.Role(
             self, "InstanceProfile",
@@ -30,6 +34,7 @@ class WebStack(core.NestedStack):
         # Desired capacity set to 3 to have at least 1 instance per AZ
         # TBD
         # -- health checks based on ALB?
+        # -- launch template instead?
         asg = autoscaling.AutoScalingGroup(
             self, "EC2Autoscaling",
             vpc=props['vpc'],
@@ -91,6 +96,8 @@ class WebStack(core.NestedStack):
             )
         
         # Allows access to the bucket from the web app instances
+        # TBD:
+        # -- restrict bucket access with DENY to only the roles?
         s3_bucket.add_to_resource_policy(iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
             actions=["s3:*"],
@@ -110,3 +117,19 @@ class WebStack(core.NestedStack):
                 ],
             actions=["s3:*"],
             ))
+
+        # Exports the vpc id as stack output
+        core.CfnOutput(self, 
+            "vpc_id", 
+            value=sg_asg.
+        )
+
+        self.output_props = props.copy()
+        self.output_props['vpc'] = vpc
+        self.output_props['public_subnets'] = vpc.public_subnets
+        self.output_props['private_subnets'] = vpc.private_subnets
+        self.output_props['isolated_subnets'] = vpc.isolated_subnets
+    
+    @property
+    def outputs(self):
+        return self.output_props
