@@ -17,5 +17,5 @@ class RadarCloudStack(core.Stack):
         web_stack = WebStack(self, "WebStack", network_stack.outputs)
         web_stack.add_dependency(network_stack)
 
-        # data_stack = DataStack(self, "DataStack", network_stack.outputs)
-        # data_stack.add_dependency(network_stack)
+        data_stack = DataStack(self, "DataStack", network_stack.outputs)
+        data_stack.add_dependency(network_stack)
