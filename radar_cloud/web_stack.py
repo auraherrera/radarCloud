@@ -12,6 +12,10 @@ class WebStack(core.NestedStack):
     def __init__(self, scope: core.Construct, construct_id: str, props, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
+        # Overall TBD: 
+        # -- Logs
+        # -- Metrics
+
         # Creates launch configuration instance profile for the asg
         role = iam.Role(
             self, "InstanceProfile",
@@ -30,6 +34,7 @@ class WebStack(core.NestedStack):
         # Desired capacity set to 3 to have at least 1 instance per AZ
         # TBD
         # -- health checks based on ALB?
+        # -- launch template instead?
         asg = autoscaling.AutoScalingGroup(
             self, "EC2Autoscaling",
             vpc=props['vpc'],
@@ -91,10 +96,15 @@ class WebStack(core.NestedStack):
             )
         
         # Allows access to the bucket from the web app instances
+        # TBD:
+        # -- restrict bucket access with DENY to only the roles?
         s3_bucket.add_to_resource_policy(iam.PolicyStatement(
             effect=iam.Effect.ALLOW,
             actions=["s3:*"],
-            resources=[s3_bucket.bucket_arn],
+            resources=[
+                s3_bucket.bucket_arn,
+                s3_bucket.arn_for_objects("*")
+                ],
             principals=[iam.ArnPrincipal(role.role_arn)],
             ))
 
@@ -107,3 +117,4 @@ class WebStack(core.NestedStack):
                 ],
             actions=["s3:*"],
             ))
+            
