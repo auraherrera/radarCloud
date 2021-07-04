@@ -13,11 +13,11 @@ class RadarCloudStack(core.Stack):
 
         # Creates the Web tier
         # -- ASG, EC2 SG, ELB, S3
-        web_stack = WebStack(self, "WebStack", vpc)
+        # web_stack = WebStack(self, "WebStack", vpc)
 
         # Creates the App tier
         # -- ECS
-        # app_stack = AppStack(self, vpc, web_stack.sg_asg)
+        app_stack = AppStack(self, "AppStack", vpc)
 
         # Creates the Data tier
         # -- RDS

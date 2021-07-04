@@ -12,6 +12,15 @@ env_EUW1 = core.Environment(account="963786823724", region="eu-west-1")
 
 app = core.App()
 
+# OVERALL TBD
+# -- Connection between web and app stack
+# -- Connection between app and db stack
+# -- Backup and recovery for the db
+# -- Replication for the db
+# -- Replication for the s3
+# -- Monitoring and logging in all the stacks
+# -- Additional resources (?) -> Another ELB, Route53?
+
 # IRELAND
 # Creates the Network stack
 network_ie_stack = NetworkStack(app, "RadarCloudNetworkStackEUW1", env=env_EUW1)
