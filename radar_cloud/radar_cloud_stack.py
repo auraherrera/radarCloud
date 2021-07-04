@@ -3,6 +3,7 @@ from aws_cdk import (
 )
 
 from radar_cloud.web_stack import WebStack
+from radar_cloud.app_stack import AppStack
 from radar_cloud.data_stack import DataStack
 
 class RadarCloudStack(core.Stack):
