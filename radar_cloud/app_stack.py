@@ -38,7 +38,7 @@ class AppStack(core.Stack):
         # -- ECR image instead of DockerHub?
         container = fargate_task_definition.add_container("ECSClusterContainer",
             image=ecs.ContainerImage.from_registry("alpine"),
-            command=["CMD echo 'I am runing a happy task'"],
+            command=["/bin/sh -c \"echo 'I am a happy task running'\""],
             logging=ecs.LogDrivers.aws_logs(
                 stream_prefix="/ecs/radarCloudCluster",
                 log_retention=logs.RetentionDays.ONE_DAY
