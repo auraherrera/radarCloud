@@ -25,4 +25,5 @@ class NetworkStack(core.Stack):
             value=vpc.vpc_id
         )
 
+        # Exporting values to be required in another stack
         self.vpc = vpc

@@ -119,5 +119,7 @@ class WebStack(core.NestedStack):
             actions=["s3:*"],
             ))
 
+        # Exporting values to be required in another stack
+        self.sg_asg = sg_asg 
 
         

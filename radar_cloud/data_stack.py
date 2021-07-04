@@ -53,5 +53,8 @@ class DataStack(core.NestedStack):
         # - CPU utilization: Average CPU utilization over 5 minutes
         cpu_utilization = aurora_db.metric_cpu_utilization()
 
+        # Exporting values to be required in another stack
+        self.rds = aurora_db
+
 
         
