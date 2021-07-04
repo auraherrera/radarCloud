@@ -9,7 +9,7 @@ from aws_cdk import (
 
 class WebStack(core.NestedStack):
 
-    def __init__(self, scope: core.Construct, construct_id: str, props, **kwargs) -> None:
+    def __init__(self, scope: core.Construct, construct_id: str, vpc, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
         # Overall TBD: 
@@ -37,7 +37,7 @@ class WebStack(core.NestedStack):
         # -- launch template instead?
         asg = autoscaling.AutoScalingGroup(
             self, "EC2Autoscaling",
-            vpc=props['vpc'],
+            vpc=vpc,
             instance_type=ec2.InstanceType("t2.micro"),
             machine_image=ec2.AmazonLinuxImage(generation=ec2.AmazonLinuxGeneration.AMAZON_LINUX_2),
             vpc_subnets=ec2.SubnetSelection(subnet_type=ec2.SubnetType.PRIVATE),
@@ -49,14 +49,14 @@ class WebStack(core.NestedStack):
         # Creates a sg for the asg to restrict access to the web app
         sg_asg = ec2.SecurityGroup(
             self, id="sg_asg",
-            vpc=props['vpc'],
+            vpc=vpc,
             security_group_name="sg_asg"
         )
 
         # Creates a sg for the application load balancer
         sg_alb = ec2.SecurityGroup(
             self, id="sg_alb",
-            vpc=props['vpc'],
+            vpc=vpc,
             security_group_name="sg_alb"
             )
 
@@ -71,7 +71,7 @@ class WebStack(core.NestedStack):
         # -- health checks
         lb = elbv2.ApplicationLoadBalancer(
             self, "ALB",
-            vpc=props['vpc'],
+            vpc=vpc,
             security_group=sg_alb,
             internet_facing=True,
             )
@@ -89,10 +89,11 @@ class WebStack(core.NestedStack):
         # TBD 
         # -- bucket encryption (custom or aws managed)
         # -- replication to another region
-        # -- bucket removal_policy (retain or destroy)
+        # -- bucket removal_policy (retain or destroy) -> destroy for testing
         s3_bucket = _s3.Bucket(
             self, "S3Bucket",
-            block_public_access=_s3.BlockPublicAccess.BLOCK_ALL
+            block_public_access=_s3.BlockPublicAccess.BLOCK_ALL,
+            removal_policy=core.RemovalPolicy.DESTROY,
             )
         
         # Allows access to the bucket from the web app instances
@@ -117,4 +118,8 @@ class WebStack(core.NestedStack):
                 ],
             actions=["s3:*"],
             ))
-            
+
+        # Exporting values to be required in another stack
+        self.sg_asg = sg_asg 
+
+        

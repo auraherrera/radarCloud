@@ -7,7 +7,7 @@ from aws_cdk import (
 
 class DataStack(core.NestedStack):
 
-    def __init__(self, scope: core.Construct, construct_id: str, props, **kwargs) -> None:
+    def __init__(self, scope: core.Construct, construct_id: str, vpc, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
         # Overall TBD: 
@@ -20,7 +20,7 @@ class DataStack(core.NestedStack):
         # -- deletion_protection set by default to false but setting it explicitly, it should be true unless different requirement
         # -- to define credentials myself
         # -- storeage encryption is enabled by default
-        # -- multi user?
+        # -- to consider multi user?
         # -- backups
         # -- cloudwatch logs
         aurora_db = rds.DatabaseCluster(
@@ -34,7 +34,7 @@ class DataStack(core.NestedStack):
                 "vpc_subnets": {
                     "subnet_type": ec2.SubnetType.ISOLATED
                 },
-                "vpc": props['vpc']
+                "vpc": vpc
             },
             cloudwatch_logs_exports=["error", "general", "slowquery", "audit"],
             cloudwatch_logs_retention=logs.RetentionDays.ONE_MONTH
@@ -43,7 +43,7 @@ class DataStack(core.NestedStack):
         # Enables the rotation of the secret for the admin password
         # Nested stack for a serverless rotation lambda and its role
         # TBD:
-        # -- multi user rotation?
+        # -- to consider multi user rotation?
         aurora_db.add_rotation_single_user()
 
         # Creates metrics for the cluster
@@ -52,6 +52,9 @@ class DataStack(core.NestedStack):
 
         # - CPU utilization: Average CPU utilization over 5 minutes
         cpu_utilization = aurora_db.metric_cpu_utilization()
+
+        # Exporting values to be required in another stack
+        self.rds = aurora_db
 
 
         

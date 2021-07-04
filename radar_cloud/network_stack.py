@@ -3,9 +3,9 @@ from aws_cdk import (
     aws_ec2 as ec2
 )
 
-class NetworkStack(core.NestedStack):
+class NetworkStack(core.Stack):
 
-    def __init__(self, scope: core.Construct, construct_id: str, props, **kwargs) -> None:
+    def __init__(self, scope: core.Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
         # Creates network resources associated to the vpc
@@ -25,12 +25,5 @@ class NetworkStack(core.NestedStack):
             value=vpc.vpc_id
         )
 
-        self.output_props = props.copy()
-        self.output_props['vpc'] = vpc
-        self.output_props['public_subnets'] = vpc.public_subnets
-        self.output_props['private_subnets'] = vpc.private_subnets
-        self.output_props['isolated_subnets'] = vpc.isolated_subnets
-    
-    @property
-    def outputs(self):
-        return self.output_props
+        # Exporting values to be required in another stack
+        self.vpc = vpc
