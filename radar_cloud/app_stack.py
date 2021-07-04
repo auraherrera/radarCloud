@@ -6,7 +6,7 @@ from aws_cdk import (
 
 class AppStack(core.Stack):
 
-    def __init__(self, scope: core.Construct, construct_id: str, vpc, web_asg_sg, rds, **kwargs) -> None:
+    def __init__(self, scope: core.Construct, construct_id: str, vpc, web_asg_sg, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
         # Creates an ECS Cluster
