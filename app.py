@@ -12,15 +12,22 @@ env_EUW1 = core.Environment(account="963786823724", region="eu-west-1")
 
 app = core.App()
 
-# Creates the network stack
-network_stack = NetworkStack(app, "RadarCloudNetworkStackEUW1", env=env_EUW1)
+# IRELAND
+# Creates the Network stack
+network_ie_stack = NetworkStack(app, "RadarCloudNetworkStackEUW1", env=env_EUW1)
 
-# Creates the RadarCloud app stack
-rc_ie_stack = RadarCloudStack(app, "RadarCloudStackEUW1", vpc=network_stack.vpc, env=env_EUW1)
-rc_ie_stack.add_dependency(network_stack)
+# Creates the RadarCloud App stack
+radarcloud_ie_stack = RadarCloudStack(app, "RadarCloudStackEUW1", vpc=network_ie_stack.vpc, env=env_EUW1)
+radarcloud_ie_stack.add_dependency(network_ie_stack)
 
 # Possible DR
-#rc_gb_stack = RadarCloudStack(app, "RadarCloudStackEUW2", vpc=vpc, env=env_EUW2)
-#rc_gb_stack.add_dependency(network_stack)
+
+# LONDON
+# Creates the Network stack
+# network_gb_stack = NetworkStack(app, "RadarCloudNetworkStackEUW2", env=env_EUW2)
+
+# Creates the RadarCloud App stack
+#radarcloud_gb_stack = RadarCloudStack(app, "RadarCloudStackEUW2", vpc=network_gb_stack.vpc, env=env_EUW2)
+#radarcloud_gb_stack.add_dependency(network_gb_stack)
 
 app.synth()
