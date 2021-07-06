@@ -23,6 +23,8 @@ class DataStack(core.NestedStack):
         # -- to consider multi user?
         # -- backups
         # -- cloudwatch logs
+        # -- cluster read replica? --> not supported but can be achieved with CfnDBCluster
+        # ---> https://github.com/aws/aws-cdk/issues/6052
         aurora_db = rds.DatabaseCluster(
             self, "Database",
             engine=rds.DatabaseClusterEngine.aurora_mysql(version=rds.AuroraMysqlEngineVersion.VER_2_08_1),

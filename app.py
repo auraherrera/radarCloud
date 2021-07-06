@@ -15,7 +15,8 @@ app = core.App()
 # OVERALL TBD
 # -- Connection between web and app stack
 # -- Connection between app and db stack
-# -- Backup and recovery for the db
+# -- Tagging approach
+# -- Backup and recovery for the db -> AWS Backup?
 # -- Replication for the db
 # -- Replication for the s3
 # -- Monitoring and logging in all the stacks
@@ -24,6 +25,7 @@ app = core.App()
 # IRELAND
 # Creates the Network stack
 network_ie_stack = NetworkStack(app, "RadarCloudNetworkStackEUW1", env=env_EUW1)
+core.Tags.of(network_ie_stack).add("Environment", "radarCloudTest")
 
 # Creates the RadarCloud App stack
 radarcloud_ie_stack = RadarCloudStack(app, "RadarCloudStackEUW1", vpc=network_ie_stack.vpc, env=env_EUW1)
