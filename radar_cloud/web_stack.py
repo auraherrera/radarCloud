@@ -88,7 +88,8 @@ class WebStack(core.NestedStack):
         # Creates S3 bucket for static content
         # TBD 
         # -- bucket encryption (custom or aws managed)
-        # -- replication to another region
+        # -- replication to another region -> only available when using CfnBucket
+        # ---> example: https://github.com/techcoderunner/s3-bucket-cross-region-replication-cdk/blob/master/app/app/s3_bucket_stack.py
         # -- bucket removal_policy (retain or destroy) -> destroy for testing
         s3_bucket = _s3.Bucket(
             self, "S3Bucket",

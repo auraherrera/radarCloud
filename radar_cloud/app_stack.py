@@ -8,7 +8,7 @@ from aws_cdk import (
     aws_logs as logs,
 )
 
-class AppStack(core.Stack):
+class AppStack(core.NestedStack):
 
     def __init__(self, scope: core.Construct, construct_id: str, vpc, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
@@ -50,7 +50,6 @@ class AppStack(core.Stack):
         # Creates a task definition
         # TBD:
         # -- test the compatibility
-        # -- logging with awslogs logDriver?
         fargate_task_definition = ecs.FargateTaskDefinition(
             self, "TaskDefinition",
             memory_limit_mib=512,
