@@ -1,10 +1,12 @@
 -e .
+avishayil-cdk.ecr-deployment~=0.0.0
 aws-cdk.assets~=1.111.0
 aws-cdk.aws-apigateway~=1.111.0
 aws-cdk.aws-applicationautoscaling~=1.111.0
 aws-cdk.aws-autoscaling~=1.111.0
 aws-cdk.aws-autoscaling-common~=1.111.0
 aws-cdk.aws-autoscaling-hooktargets~=1.111.0
+aws-cdk.aws-backup~=1.111.0
 aws-cdk.aws-certificatemanager~=1.111.0
 aws-cdk.aws-cloudformation~=1.111.0
 aws-cdk.aws-cloudfront~=1.111.0
