@@ -25,6 +25,27 @@ To make the application easy to deploy and update, the `app.py` deploys two stac
 Whenever it's required to deploy a 2nd iteration of this infrastructure in the same account and region using the same VPC, the `app.py` code can be modified to have a new stack of type `radar_cloud_stack`, for example `AnotherRadarCloudStackEUW1`, using the same vpc parameter.
 
 On the other hand, if this same infrastructure has to be deployed in a different account and region, `app.py` can be modified to include a variable set with the account number and region required and new stacks of type `network_stack` and `radar_cloud_stack` can added (for example, `RadarCloudNetworkStackEUW2` and `RadarCloudStackEUW2` for London region).
+
+Follow below commands to deploy this insfrastructure. *These were run on a MacOS having aws cdk (v1.112.0) and python (v3.9.6) installed.* 
+
+1. Create the python environment and initialize the environment
+
+    ``` $ virtualenv .venv ```
+
+    ``` $ source .venv/bin/activate ```
+
+2. Install the `requirements.txt`
+
+    ``` $ python -m pip install -r requirements.txt ```
+
+3. Create the cdk boostrap
+
+    ``` $ cdk boostrap ```
+
+4. Deploy all stacks 
+
+    ``` $ cdk deploy --all ```
+
 ## Considerations and assumptions
 **Network configuration**
 
