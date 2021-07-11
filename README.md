@@ -35,7 +35,11 @@ The tagging approach is very simple in this implementation as it's only adding t
 
 For this implementation, all the resources that are created with retain policy set by default to RETAIN have their values ovewritten for testing purposes so those can be destroyed when the CloudFormation stack are deleted. Depending on the design requirement, resources like the database, the ECR repositories and the backup vault can have this property setup explicitly back to retain.
 
-
 ## Possible improvements
 * The S3 bucket can be set to encrypt its objects using KMS and the bucket policy can be even more restrictive. For this, the instance profile of the autoscaling group should have access to encrypt and decrypt its objects. Additionally, the KMS key can be either AWS managed or custom depending on the particular use case.
 * The account number in `app.py` could be parametrized if possible.
+* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to do that so I created the repositories before deploying the infrastructure for testing purposes.
+* The connection between the app and data tiers were not configured as I would need more information about the requirements to handle the permissions. Potentially, the task definition of the ECS scaled service could have as environment variables the values of the database connection.
+
+## Disaster Recovery plan
+
