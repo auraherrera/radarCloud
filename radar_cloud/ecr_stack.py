@@ -5,13 +5,11 @@ from aws_cdk import (
     aws_iam as iam,
 )
 
-import cdk_ecr_deployment as ecrdeploy
-
 # from avishayil_cdk import (
 #     ecr_deployment as ecrdeploy
 # )
 
-class ECRStack(core.NestedStack):
+class EcrStack(core.NestedStack):
 
     def __init__(self, scope: core.Construct, construct_id: str, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
@@ -60,15 +58,15 @@ class ECRStack(core.NestedStack):
             file="Dockerfile_service"
         )
 
-        ecrdeploy.ECRDeployment(self, "DeploySingleDockerImage",
-            src=ecrdeploy.DockerImageName(single_task_container_image.image_uri),
-            dest=ecrdeploy.DockerImageName(single_task_ecr_repo.repository_uri_for_tag("latest"))
-        )
+        # ecrdeploy.ECRDeployment(self, "DeploySingleDockerImage",
+        #     src=ecrdeploy.DockerImageName(single_task_container_image.image_uri),
+        #     dest=ecrdeploy.DockerImageName(single_task_ecr_repo.repository_uri_for_tag("latest"))
+        # )
 
-        ecrdeploy.ECRDeployment(self, "DeployServiceDockerImage",
-            src=ecrdeploy.DockerImageName(scaled_service_container_image.image_uri),
-            dest=ecrdeploy.DockerImageName(scaled_service_ecr_repo.repository_uri_for_tag("latest"))
-        )
+        # ecrdeploy.ECRDeployment(self, "DeployServiceDockerImage",
+        #     src=ecrdeploy.DockerImageName(scaled_service_container_image.image_uri),
+        #     dest=ecrdeploy.DockerImageName(scaled_service_ecr_repo.repository_uri_for_tag("latest"))
+        # )
 
         self.single_task_ecr_repo = single_task_ecr_repo
         self.scaled_service_ecr_repo = scaled_service_ecr_repo
