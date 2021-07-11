@@ -3,6 +3,13 @@
 
 This is an aws cdk python project built to demonstrate how I would attempt to deploy the resources of the assessment using insfrastructure as code.
 
+  **Table of Contents**
+  - [Architecture implementation](#architecture-implementation)
+  - [AWS CDK application desing](#aws-cdk-application-desing)
+  - [Considerations and assumptions](#considerations-and-assumptions)
+  - [Disaster Recovery plan](#disaster-recovery-plan)
+  - [Possible improvements and CDK limitations](#possible-improvements-and-cdk-limitations)
+
 ## Architecture implementation
 
  * **Web Tier** - includes an *Elastic Load Balancer* of type Application deployed on a public subnet receiving HTTP requests in port 80 and sending them to an *Autoscaling* group launching EC2 instances in a private subnet. Its security group allows access only from the load balancer security group in port 8080. The EC2 instances are running a simple httpd service configured through its userdata. The *Autoscaling* group has a desired capacity of 3 and the default configuration of one instance per availability zone. Additionally, this layer has access to an *S3* bucket intended for storing static content of the web app. This bucket policy has been blocked from public access and it has only allowed the instances role to access its metadata and objects.
@@ -36,13 +43,31 @@ The tagging approach is very simple in this implementation as it's only adding t
 For this implementation, all the resources that are created with retain policy set by default to `RETAIN` have their values ovewritten for testing purposes so those can be destroyed when the CloudFormation stack are deleted. Depending on the design requirement, resources like the database, the ECR repositories and the backup vault can have this property setup explicitly back to retain.
 
 ## Disaster Recovery plan
+
+
 ## Possible improvements and CDK limitations
+
+I know there must be way lot more of ways to improve the implementation I'm presenting but I'm adding here the ones I could think of but, because of lack of time or cdk knowledge, I couldn't figure those out.
+
+**Encryption**
 * The S3 bucket can be set to encrypt its objects using KMS and the bucket policy can be even more restrictive. For this, the instance profile of the autoscaling group should have access to encrypt and decrypt its objects. Additionally, the KMS key can be either AWS managed or custom depending on the particular use case.
-* The account number in `app.py` could be parametrized if possible.
+
+**Dependencies**
 * The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to do that so I created the repositories before deploying the infrastructure for testing purposes.
+
+**Security**
 * The connection between the app and data tiers were not configured as I would need more information about the requirements to handle the permissions. Potentially, the task definition of the ECS scaled service could have as environment variables the values of the database connection.
+
+**Cost efficiency**
 * The ECS clusters could also have added FARGATE_SPOT capability if the tasks in this desing can tolerate interruption. This will could improve its cost.
+
+**Anticipating mistakes**
 * The stacks can include termination protection to protect the stacks from being deleted by accident. This can be specially important for the `data_stack` and the `ecr_stack`.
+* If there a requirement to use custom KMS and those are shared across services/resources, alarms in CloudWatch can be set up to notify if a key has been scheduled for deletion by mistake from events on CloudTrail.
+
+**Monitoring**
+* VPC Flow logs could be enabled if there's a requirement to analyze the network traffic.
+ 
 
 
 
