@@ -2,46 +2,23 @@ from aws_cdk import (
     core,
     aws_ec2 as ec2,
     aws_ecs as ecs,
-    aws_ecr as ecr,
-    aws_ecr_assets as ecr_assets,
-    aws_iam as iam,
+    aws_ecs_patterns as ecs_patterns,
     aws_logs as logs,
 )
 
 class AppStack(core.NestedStack):
 
-    def __init__(self, scope: core.Construct, construct_id: str, vpc, **kwargs) -> None:
+    def __init__(self, scope: core.Construct, construct_id: str, vpc, singleECRRepo, scaledServiceECRRepo, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
         # ECS service linked role has to be created 
         # (it seems it was created by the CDK/CFN after the stack initially failed) -> to investigate
 
-        # Creates an ECR repo for a container image
-        ecr_repo = ecr.Repository(
-            self, "ECRRepository",
-            removal_policy=core.RemovalPolicy.DESTROY,
-            repository_name="radarcloud"
-        )
-
-        # Defines the max image age to 1 day for test
-        ecr_repo.add_lifecycle_rule(max_image_age=core.Duration.days(1))
-
-        # Set 'mutable' to 'false' to use the role as-is and prevent adding new
-        # policies to it. The default is 'true', which means the role may be
-        # modified as part of the deployment.
-        role = iam.Role.from_role_arn(
-            self, "Role", 
-            "arn:aws:iam::963786823724:user/CoolAdmin",
-            mutable=False
-        )
-
-        ecr_repo.grant_pull_push(role)
-
         # Creates an ECS Fargate Cluster
         # TBD:
         # -- enable_fargate_capacity_providers (FARGATE or FARGATE_SPOT) -> interrumptions or not?
-        cluster = ecs.Cluster(
-            self, "ECSCluster",
+        single_task_cluster = ecs.Cluster(
+            self, "ECSSingleTaskCluster",
             container_insights=True,
             vpc=vpc,
             enable_fargate_capacity_providers=True
@@ -50,8 +27,8 @@ class AppStack(core.NestedStack):
         # Creates a task definition
         # TBD:
         # -- test the compatibility
-        fargate_task_definition = ecs.FargateTaskDefinition(
-            self, "TaskDefinition",
+        single_task_definition = ecs.FargateTaskDefinition(
+            self, "SingleTaskDefinition",
             memory_limit_mib=512,
             cpu=256,
         )
@@ -59,32 +36,67 @@ class AppStack(core.NestedStack):
         # Creates a container with an image from DockerHub
         # TBD:
         # -- ECR image instead of DockerHub?
-        container = fargate_task_definition.add_container("ECSClusterContainer",
+        # -- Log retention policy can be changed to more day, setting ONE_DAY for testing purposes
+        single_task_container = single_task_definition.add_container("ECSSingleTaskContainer",
             image=ecs.ContainerImage.from_ecr_repository(
-                repository=ecr_repo,
+                repository=singleECRRepo,
                 tag="latest"
                 ),
             logging=ecs.LogDrivers.aws_logs(
-                stream_prefix="/ecs/radarCloudCluster",
+                stream_prefix="/ecs/radarCloudSingleTaskCluster",
+                log_retention=logs.RetentionDays.ONE_DAY
+                )
+        )
+
+        # TBD:
+        # -- enable_fargate_capacity_providers (FARGATE or FARGATE_SPOT) -> interrumptions or not?
+        scaled_service_cluster = ecs.Cluster(
+            self, "ECSScaledServiceCluster",
+            container_insights=True,
+            vpc=vpc,
+            enable_fargate_capacity_providers=True
+        )
+
+        # Creates a task definition
+        # TBD:
+        scaled_service_task_definition = ecs.FargateTaskDefinition(
+            self, "ScaledServiceTaskDefinition",
+            memory_limit_mib=512,
+            cpu=256,
+        )
+
+        # Creates a container with an image from DockerHub
+        # TBD:
+        # -- ECR image instead of DockerHub?
+        # -- Log retention policy can be changed to more day, setting ONE_DAY for testing purposes
+        scaled_service_task_container = scaled_service_task_definition.add_container("ECSScaledServiceTaskContainer",
+            image=ecs.ContainerImage.from_ecr_repository(
+                repository=scaledServiceECRRepo,
+                tag="latest"
+                ),
+            logging=ecs.LogDrivers.aws_logs(
+                stream_prefix="/ecs/radarCloudScaledServiceCluster",
                 log_retention=logs.RetentionDays.ONE_DAY
                 )
         )
 
         # Creates a service
         # TBD:
-        # -- Associate a load balancer
         # -- circuit breaker to automatically rollback unhealthy service deployments
-        # service = ecs.FargateService(self, "Service",
-        #     cluster=cluster,
-        #     task_definition=fargate_task_definition,
-        #     desired_count=5,
-        #     circuit_breaker={"rollback": True}
-        # )
+        # -- subnet_type defaults to PRIVATE but setting this explicitly
+        scaled_service = ecs_patterns.NetworkLoadBalancedFargateService(self, "ECSScaledService",
+            cluster=scaled_service_cluster,
+            task_definition=scaled_service_task_definition,
+            desired_count=3,
+            circuit_breaker={"rollback": True},
+            vpc=vpc
+        )
 
         # Creates task autoscaling
         # TBD:
         # -- define which metric to use for scaling
-        # scaling = service.auto_scale_task_count(max_capacity=10)
-        # scaling.scale_on_cpu_utilization("CpuScaling",
-        #     target_utilization_percent=50
-        # )
+        scaling = scaled_service.auto_scale_task_count(max_capacity=6)
+        scaling.scale_on_cpu_utilization("CpuScaling",
+            target_utilization_percent=50
+        )
+
