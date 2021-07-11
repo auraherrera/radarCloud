@@ -95,7 +95,7 @@ I know there must be a lot of ways to improve the implementation I'm presenting 
 * The database cluster storage can be encrypted as well providing a master key.
 
 **Dependencies**
-* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to do that so I created the repositories before deploying the infrastructure for testing purposes.
+* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to push the docker assets to a custom repository, so I created the repositories as demostration but cdk will push the assets to the default aws-cdk/assets.
 
 **Security**
 * The connection between the app and data tiers were not configured as I would need more information about the requirements to handle the permissions. Potentially, the task definition of the ECS scaled service could have as environment variables the values of the database connection.
