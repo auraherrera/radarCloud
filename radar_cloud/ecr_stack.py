@@ -69,4 +69,6 @@ class EcrStack(core.NestedStack):
         # )
 
         self.single_task_ecr_repo = single_task_ecr_repo
+        self.single_task_container_image = single_task_container_image
         self.scaled_service_ecr_repo = scaled_service_ecr_repo
+        self.scaled_service_container_image = scaled_service_container_image

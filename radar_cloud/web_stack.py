@@ -122,5 +122,6 @@ class WebStack(core.NestedStack):
 
         # Exporting values to be required in another stack
         self.sg_asg = sg_asg 
+        self.s3_bucket = s3_bucket
 
         
