@@ -6,15 +6,18 @@ This is an AWS CDK python project built to demonstrate how I would attempt to de
   **Table of Contents**
   - [Architecture implementation](#architecture-implementation)
   - [AWS CDK application desing](#aws-cdk-application-desing)
+    - [Commands to deploy the infrastructure](#commands-to-deploy-the-infrastructure)
   - [Considerations and assumptions](#considerations-and-assumptions)
   - [Disaster Recovery plan](#disaster-recovery-plan)
-  - [Possible improvements and CDK limitations](#possible-improvements-and-cdk-limitations)
+  - [Possible improvements](#possible-improvements)
+
+
 
 ## Architecture implementation
 
  * **Web Tier** - includes an *Elastic Load Balancer* of type Application deployed on a public subnet receiving HTTP requests in port 80 and sending them to an *Autoscaling* group launching EC2 instances in a private subnet. Its security group allows access only from the load balancer security group in port 8080. The EC2 instances are running a simple httpd service configured through its userdata. The *Autoscaling* group has a desired capacity of 3 and the default configuration of one instance per availability zone. Additionally, this layer has access to an *S3* bucket intended for storing static content of the web app or objects produced in the app tier. This bucket policy has been blocked from public access and it has only allowed the instances role to access its metadata and objects.
  * **App Tier** - includes two *Amazon ECS* clusters using Fargate capability. The difference between them is that the first one is to run simple tasks for any type of batch processing to be pushed to an *S3* bucket and the second one has an *Elastic Load Balancer* of type Network receiving TCP requests to allow the scaling of the service tasks and to push data into the database. The tasks are running on private subnets and the task definition have container definitions pointing to private *ECR* repositories. The tasks will be logged in *CloudWatch* as their log driver was set to awslogs type.
- * **Data Tier** - includes an RDS cluster of *Amazon Aurora* engine type. The instances are running in isolated subnets. The database admin password is stored in *Secrets Manager* and it's rotated every 30 days using an *AWS Lambda* function.
+ * **Data Tier** - includes an RDS cluster of *Amazon Aurora* engine type. The instances are running in isolated subnets and those are distributed on each availability zone with one write instance and two read replicas. The database admin password is stored in *Secrets Manager* and it's rotated every 30 days using an *AWS Lambda* function.
 
 ## AWS CDK application desing
 
@@ -26,7 +29,9 @@ Whenever it's required to deploy a 2nd iteration of this infrastructure in the s
 
 On the other hand, if this same infrastructure has to be deployed in a different account and region, `app.py` can be modified to include a variable set with the account number and region required and new stacks of type `network_stack` and `radar_cloud_stack` can added (for example, `RadarCloudNetworkStackEUW2` and `RadarCloudStackEUW2` for London region).
 
-Follow below commands to deploy this insfrastructure. *These were run on a MacOS having aws cdk (v1.112.0) and python (v3.9.6) installed.* 
+### Commands to deploy the infrastructure
+
+*These were run on a MacOS having aws cdk (v1.112.0) and python (v3.9.6) installed. Additionally, docker (v20.10.7) must be running in order to push the docker assets to ECR.* 
 
 1. Create the python environment and initialize the environment
 
@@ -61,7 +66,7 @@ The tagging approach is very simple in this implementation as it's only adding t
 
 **Resource retention policies**
 
-For this implementation, all the resources that are created with retain policy set by default to `RETAIN` have their values ovewritten for testing purposes so those can be destroyed when the CloudFormation stack are deleted. Depending on the design requirement, resources like the database, the ECR repositories and the backup vault can have this property setup explicitly back to retain.
+For this implementation, all the resources that are created with retain policy set by default to `RETAIN` have their values ovewritten to `DESTROY` for testing purposes so those can be destroyed when the CloudFormation stack are deleted. Depending on the design requirement, resources like the database, the ECR repositories and the backup vault can have this property setup explicitly back to `RETAIN` or `SNAPSHOT`.
 
 ## Disaster Recovery plan
 
@@ -95,7 +100,7 @@ I know there must be a lot of ways to improve the implementation I'm presenting 
 * The database cluster storage can be encrypted as well providing a master key.
 
 **Dependencies**
-* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to do that so I created the repositories before deploying the infrastructure for testing purposes.
+* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to push the docker assets to a custom repository, so I created the repositories as demostration but cdk will push the assets to the default aws-cdk/assets.
 
 **Security**
 * The connection between the app and data tiers were not configured as I would need more information about the requirements to handle the permissions. Potentially, the task definition of the ECS scaled service could have as environment variables the values of the database connection.
@@ -115,5 +120,10 @@ I know there must be a lot of ways to improve the implementation I'm presenting 
 
 **Tests and validation**
 * To test the code, unit, integration, load or other tests can be implemented when pushing the code to the git repository (I haven't explored fully this using AWS CDK but it should be possible). However, a testing strategy has to be defined in terms of the resources to be deployed as well as post deployment tests, even if those are manual tests in Jira using Xray or similar.
+
+**Additional services outside of the design**
+* Route53
+* API gateway
+* CloudFront
 
 
