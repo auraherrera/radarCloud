@@ -21,8 +21,9 @@ class DataStack(core.NestedStack):
         # -- to define credentials myself
         # -- storeage encryption is enabled by default
         # -- to consider multi user?
-        # -- backups
+        # -- backups - left default which is retention for automated backups of 1 day
         # -- cloudwatch logs
+        # -- instances set up to 3 to have replicas on each AZ
         # -- cluster read replica? --> not supported but can be achieved with CfnDBCluster
         # ---> https://github.com/aws/aws-cdk/issues/6052
         aurora_db = rds.DatabaseCluster(
@@ -39,7 +40,8 @@ class DataStack(core.NestedStack):
                 "vpc": vpc
             },
             cloudwatch_logs_exports=["error", "general", "slowquery", "audit"],
-            cloudwatch_logs_retention=logs.RetentionDays.ONE_MONTH
+            cloudwatch_logs_retention=logs.RetentionDays.ONE_MONTH,
+            instances=3 
         )
 
         # Enables the rotation of the secret for the admin password

@@ -1,7 +1,7 @@
 
 # Welcome to RadarCloud!
 
-This is an aws cdk python project built to demonstrate how I would attempt to deploy the resources of the assessment using insfrastructure as code.
+This is an AWS CDK python project built to demonstrate how I would attempt to deploy the resources of the assessment using insfrastructure as code.
 
   **Table of Contents**
   - [Architecture implementation](#architecture-implementation)
@@ -44,15 +44,30 @@ For this implementation, all the resources that are created with retain policy s
 
 ## Disaster Recovery plan
 
+*As mentioned in the previous interview, I haven't had the chance to create a DR plan in the past, I have only implemented components of the plan designed by other. However, I have researched about it and I will add below the key components that I believe are relevant to this particular architecture design. I haven't assumed the recovery time objective nor the recovery point objective as this will be defined based on the use case by the business.*
 
+I decided for this design to implement a strategy that will rely on backups and Aurora read replicas as well as to replicate not only the data but the resources in a secondary region. Depending on the finantial resources, the business and data regulatory requirements, the approach can be changed from multi-region to AZs within the same region.
 
-## Possible improvements and CDK limitations
+* **About the RDS database**
+    
+    The `DB cluster` requires the backups to be configured based on the requirements. By default, the cluster has automated backups to be retained for 1 day. The preferred backup window is 30-minute at a random from an 8-hour block on a random day of the week. For this reason, it will be important to set up this settings explicitly in the resource to make those windows in a time that it can be predicted.
+
+* **About the S3 bucket**
+
+    The `S3 bucket` can be replicated to a secondary region. For this it will be required to create a IAM role in charge of the replication, a bucket created in this other region and an explicit statement on the bucket policy to allow access from this role in this other region. Additionally, if the bucket(s) is(are) encrypted, additional permissions should be added to the role and the bucket policy of the destination region to allow the decryption and re-encrytion of the objects when replicating them. 
+
+* **About the code**
+
+    My idea is to reuse the same code but include a DR flag on each of the stacks creation that will evaluate a condition on the creation of certain resources to determine whether those are a primary resource or a DR resource. This I will have to research well as some of the resources will require not the cdk but the Cfn* resource type when defining them (for example, the cluster read replica).
+
+## Possible improvements
 
 I know there must be a lot of ways to improve the implementation I'm presenting but I'm adding here the ones I could think of but, because of lack of time or cdk knowledge, I couldn't figure those out.
 
 **Encryption**
 * The S3 bucket can be set to encrypt its objects using KMS and the bucket policy can be even more restrictive. For this, the instance profile of the autoscaling group as well as the tasks running in the ECS scaled service should have access to encrypt and decrypt its objects. Additionally, the KMS key can be either AWS managed or custom depending on the particular use case.
 * The backup vault can be created with an encryption key to protect the backupts.
+* The database cluster storage can be encrypted as well providing a master key.
 
 **Dependencies**
 * The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to do that so I created the repositories before deploying the infrastructure for testing purposes.
@@ -68,9 +83,10 @@ I know there must be a lot of ways to improve the implementation I'm presenting 
 * The stacks can include termination protection to protect the stacks from being deleted by accident. This can be specially important for the `data_stack` and the `ecr_stack`.
 * If there a requirement to use custom KMS and those are shared across services/resources, alarms in CloudWatch can be set up to notify if a key has been scheduled for deletion by mistake from events on CloudTrail.
 
-**Monitoring**
+**Monitoring and Logging**
 * VPC Flow logs could be enabled if there's a requirement to analyze the network traffic.
 * EC2 logs should be exported outside of the instances to a centralized place. It can be CloudWatch or any other agent like Prometheus using `node_exporter` as example.
+* CloudWatch logs can be exported for the DB cluster.
 
 **Tests and validation**
 * To test the code, unit, integration, load or other tests can be implemented when pushing the code to the git repository (I haven't explored fully this using AWS CDK but it should be possible). However, a testing strategy has to be defined in terms of the resources to be deployed as well as post deployment tests, even if those are manual tests in Jira using Xray or similar.
