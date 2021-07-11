@@ -46,7 +46,7 @@ For this implementation, all the resources that are created with retain policy s
 
 *As mentioned in the previous interview, I haven't had the chance to create a DR plan in the past, I have only implemented components of the plan designed by other. However, I have researched about it and I will add below the key components that I believe are relevant to this particular architecture design. I haven't assumed the recovery time objective nor the recovery point objective as this will be defined based on the use case by the business.*
 
-I decided for this design to implement a strategy that will rely on backups and Aurora read replicas as well as to replicate not only the data but the resources in a secondary region. Depending on the finantial resources, the business and data regulatory requirements, the approach can be changed from multi-region to AZs within the same region.
+I decided for this design to implement a strategy that will rely on backups and Aurora read replicas as well as to replicate not only the data but the resources in a secondary region (mult-region active/active). Depending on the finantial resources, the business and data regulatory requirements, the approach can be changed from multi-region to AZs within the same region.
 
 * **About the RDS database**
     
@@ -59,6 +59,10 @@ I decided for this design to implement a strategy that will rely on backups and 
 * **About the code**
 
     My idea is to reuse the same code but include a DR flag on each of the stacks creation that will evaluate a condition on the creation of certain resources to determine whether those are a primary resource or a DR resource. This I will have to research well as some of the resources will require not the cdk but the Cfn* resource type when defining them (for example, the cluster read replica).
+
+* **About other workload strategies**
+
+    As mentioned above, the strategy that I chose was the multi-region that will allow to have a near zero downtime is the `multi-region active/active`. However, if downtime is ok within minutes/hours and a secondary region is not required, then `pilot light` (resources are switched off when not DR plus additional resources have to posibly be deployed) or `warm standby` (scaled-down but functional secondary infrastructure deployed) can be also considered and the same code can be reused.
 
 ## Possible improvements
 
