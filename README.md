@@ -92,7 +92,7 @@ I decided for this design to implement a strategy that will rely on backups and 
 
 ## Possible improvements
 
-I know there must be a lot of ways to improve the implementation I'm presenting but I'm adding here the ones I could think of but, because of lack of time or cdk knowledge, I couldn't figure those out.
+*I know there must be a lot of ways to improve the implementation I'm presenting but I'm adding here the ones I could think of but, because of lack of time or cdk knowledge, I couldn't figure those out.*
 
 **Encryption**
 * The S3 bucket can be set to encrypt its objects using KMS and the bucket policy can be even more restrictive. For this, the instance profile of the autoscaling group as well as the tasks running in the ECS scaled service should have access to encrypt and decrypt its objects. Additionally, the KMS key can be either AWS managed or custom depending on the particular use case.
