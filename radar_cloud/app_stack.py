@@ -3,16 +3,24 @@ from aws_cdk import (
     aws_ec2 as ec2,
     aws_ecs as ecs,
     aws_ecs_patterns as ecs_patterns,
+    aws_iam as iam,
     aws_logs as logs,
 )
 
 class AppStack(core.NestedStack):
 
-    def __init__(self, scope: core.Construct, construct_id: str, vpc, singleECRRepo, scaledServiceECRRepo, **kwargs) -> None:
+    def __init__(self, scope: core.Construct, construct_id: str, vpc, single, scaled, s3Bucket, **kwargs) -> None:
         super().__init__(scope, construct_id, **kwargs)
 
         # ECS service linked role has to be created 
         # (it seems it was created by the CDK/CFN after the stack initially failed) -> to investigate
+
+        role = iam.Role(
+            self, "ContainerRole", 
+            assumed_by=iam.ServicePrincipal("ecs-tasks.amazonaws.com")
+        )
+
+        role.add_to_policy(iam.PolicyStatement(actions=["s3:PutObject"], resources=[s3Bucket.bucket_arn+"/*"]))
 
         # Creates an ECS Fargate Cluster
         # TBD:
@@ -31,6 +39,8 @@ class AppStack(core.NestedStack):
             self, "SingleTaskDefinition",
             memory_limit_mib=512,
             cpu=256,
+            execution_role=role,
+            task_role=role
         )
 
         # Creates a container with an image from DockerHub
@@ -38,10 +48,11 @@ class AppStack(core.NestedStack):
         # -- ECR image instead of DockerHub?
         # -- Log retention policy can be changed to more day, setting ONE_DAY for testing purposes
         single_task_container = single_task_definition.add_container("ECSSingleTaskContainer",
-            image=ecs.ContainerImage.from_ecr_repository(
-                repository=singleECRRepo,
-                tag="latest"
-                ),
+            # image=ecs.ContainerImage.from_ecr_repository(
+            #     repository=single,
+            #     tag="latest"
+            #     ),
+            image=ecs.ContainerImage.from_docker_image_asset(single),
             logging=ecs.LogDrivers.aws_logs(
                 stream_prefix="/ecs/radarCloudSingleTaskCluster",
                 log_retention=logs.RetentionDays.ONE_DAY
@@ -67,18 +78,22 @@ class AppStack(core.NestedStack):
 
         # Creates a container with an image from DockerHub
         # TBD:
-        # -- ECR image instead of DockerHub?
+        # -- ECR image instead of DockerHub? --> yes
         # -- Log retention policy can be changed to more day, setting ONE_DAY for testing purposes
         scaled_service_task_container = scaled_service_task_definition.add_container("ECSScaledServiceTaskContainer",
-            image=ecs.ContainerImage.from_ecr_repository(
-                repository=scaledServiceECRRepo,
-                tag="latest"
-                ),
+            # image=ecs.ContainerImage.from_ecr_repository(
+            #     repository=scaled,
+            #     tag="latest"
+            #     ),
+            image=ecs.ContainerImage.from_docker_image_asset(scaled),
             logging=ecs.LogDrivers.aws_logs(
                 stream_prefix="/ecs/radarCloudScaledServiceCluster",
                 log_retention=logs.RetentionDays.ONE_DAY
-                )
+                ),
         )
+
+        port_mapping = ecs.PortMapping(container_port=3000)
+        scaled_service_task_container.add_port_mappings(port_mapping)
 
         # Creates a service
         # TBD:
@@ -89,7 +104,6 @@ class AppStack(core.NestedStack):
             task_definition=scaled_service_task_definition,
             desired_count=3,
             circuit_breaker={"rollback": True},
-            vpc=vpc
         )
 
         # Creates task autoscaling
