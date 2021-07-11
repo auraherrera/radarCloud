@@ -49,6 +49,8 @@ class RadarCloudStack(core.Stack):
         core.Tags.of(data_stack).add("Environment", "radarCloudTest")
         
         # # Creates a backup vault
+        # # TBD
+        # # -- Add an encryption key?
         # # -- Created explicitly to set the removal_policy to destroy for testing purposes
         # backup_vault = backup.BackupVault(
         #     self, "BackupVault",
