@@ -106,11 +106,18 @@ class AppStack(core.NestedStack):
             circuit_breaker={"rollback": True},
         )
 
+        scaled_service.service.connections.security_groups[0].add_ingress_rule(
+            peer= ec2.Peer.ipv4(vpc.vpc_cidr_block),
+            connection= ec2.Port.tcp(3000)
+        )
+
         # Creates task autoscaling
         # TBD:
         # -- define which metric to use for scaling
-        scaling = scaled_service.auto_scale_task_count(max_capacity=6)
+        scaling = scaled_service.service.auto_scale_task_count(max_capacity=6)
         scaling.scale_on_cpu_utilization("CpuScaling",
-            target_utilization_percent=50
+            target_utilization_percent=50,
+            scale_in_cooldown=core.Duration.seconds(60),
+            scale_out_cooldown=core.Duration.seconds(60),
         )
 
