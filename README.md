@@ -128,6 +128,7 @@ I decided for this design to implement a strategy that will rely on backups and 
 * CloudFront
 * CodePipeline
 * CodeDeploy 
+* CodeBuild
 
 ## References and resources used in this project
 
