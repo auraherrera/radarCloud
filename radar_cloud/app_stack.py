@@ -92,7 +92,7 @@ class AppStack(core.NestedStack):
                 ),
         )
 
-        port_mapping = ecs.PortMapping(container_port=3000)
+        port_mapping = ecs.PortMapping(container_port=5000)
         scaled_service_task_container.add_port_mappings(port_mapping)
 
         # Creates a service
@@ -108,7 +108,7 @@ class AppStack(core.NestedStack):
 
         scaled_service.service.connections.security_groups[0].add_ingress_rule(
             peer= ec2.Peer.ipv4(vpc.vpc_cidr_block),
-            connection= ec2.Port.tcp(3000)
+            connection= ec2.Port.tcp(5000)
         )
 
         # Creates task autoscaling
