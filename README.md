@@ -101,7 +101,7 @@ I decided for this design to implement a strategy that will rely on backups and 
 * The database cluster storage can be encrypted as well providing a master key.
 
 **Dependencies**
-* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to push the docker assets to a custom repository, so I created the repositories as demostration but cdk will push the assets to the default aws-cdk/assets.
+* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to push the docker assets to a custom repository, so I created the repositories as demostration but cdk will push the assets to the default aws-cdk/assets. Additionally, it would be better to pushed the images from a build (like in CodeBuild or Jenkins) instead of local to avoid issues regarding the CPU architectures (AMR based tasks are not supported and images created with this architecture failed on ECS Fargate - see https://github.com/aws/containers-roadmap/issues/793).
 
 **Security**
 * The connection between the app and data tiers were not configured as I would need more information about the requirements to handle the permissions. Potentially, the task definition of the ECS scaled service could have as environment variables the values of the database connection.
@@ -135,3 +135,4 @@ I decided for this design to implement a strategy that will rely on backups and 
 - [Github aws/aws-cdk](https://github.com/aws/aws-cdk)
 - [Github aws-samples/aws-cdk-examples](https://github.com/aws-samples/aws-cdk-examples)
 - [Docker docs - Python/Build Images](https://docs.docker.com/language/python/build-images/)
+- [AWS Reliability Pillar docs](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/welcome.html)
