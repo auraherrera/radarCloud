@@ -10,6 +10,7 @@ This is an AWS CDK python project built to demonstrate how I would attempt to de
   - [Considerations and assumptions](#considerations-and-assumptions)
   - [Disaster Recovery plan](#disaster-recovery-plan)
   - [Possible improvements](#possible-improvements)
+  - [References and resources used in this project](#references-and-resources-used-in-this-project)
 
 
 
@@ -43,9 +44,9 @@ On the other hand, if this same infrastructure has to be deployed in a different
 
     ``` $ python -m pip install -r requirements.txt ```
 
-3. Create the cdk boostrap
+3. Create the cdk bootstrap
 
-    ``` $ cdk boostrap ```
+    ``` $ cdk bootstrap ```
 
 4. Deploy all stacks 
 
@@ -121,9 +122,15 @@ I decided for this design to implement a strategy that will rely on backups and 
 **Tests and validation**
 * To test the code, unit, integration, load or other tests can be implemented when pushing the code to the git repository (I haven't explored fully this using AWS CDK but it should be possible). However, a testing strategy has to be defined in terms of the resources to be deployed as well as post deployment tests, even if those are manual tests in Jira using Xray or similar.
 
-**Additional services outside of the design**
+**Additional services outside of the design to consider**
 * Route53
 * API gateway
 * CloudFront
+* CodePipeline
+* CodeDeploy 
 
+## References and resources used in this project
 
+- [AWS CDK Python API reference](https://docs.aws.amazon.com/cdk/api/latest/python/modules.html)
+- [Github aws/aws-cdk](https://github.com/aws/aws-cdk)
+- [Github aws-samples/aws-cdk-examples](https://github.com/aws-samples/aws-cdk-examples)
