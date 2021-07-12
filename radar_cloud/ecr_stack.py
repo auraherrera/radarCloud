@@ -48,14 +48,12 @@ class EcrStack(core.NestedStack):
 
         single_task_container_image = ecr_assets.DockerImageAsset(
             self, "SingleTaskContainerImage",
-            directory=("./docker"),
-            file="Dockerfile_single"
+            directory=("./src/ecs/single")
         )
 
         scaled_service_container_image = ecr_assets.DockerImageAsset(
             self, "ScaledServiceContainerImage",
-            directory=("./docker"),
-            file="Dockerfile_service"
+            directory=("./src/ecs/scaled")
         )
 
         # ecrdeploy.ECRDeployment(self, "DeploySingleDockerImage",

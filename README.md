@@ -134,3 +134,4 @@ I decided for this design to implement a strategy that will rely on backups and 
 - [AWS CDK Python API reference](https://docs.aws.amazon.com/cdk/api/latest/python/modules.html)
 - [Github aws/aws-cdk](https://github.com/aws/aws-cdk)
 - [Github aws-samples/aws-cdk-examples](https://github.com/aws-samples/aws-cdk-examples)
+- [Docker docs - Python/Build Images](https://docs.docker.com/language/python/build-images/)
