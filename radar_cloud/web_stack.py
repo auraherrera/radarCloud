@@ -26,7 +26,7 @@ class WebStack(core.NestedStack):
         role.add_managed_policy(iam.ManagedPolicy.from_aws_managed_policy_name("AmazonSSMManagedInstanceCore"))
 
         # Add the user data to install a basic web app using httpd
-        file = open("./userdata.sh", "rb").read()
+        file = open("./src/ec2/userdata.sh", "rb").read()
         userdata=ec2.UserData.for_linux()
         userdata.add_commands(str(file,'utf-8'))
 
