@@ -34,17 +34,17 @@ class EcrStack(core.NestedStack):
         # Defines the max image age to 1 day for test
         scaled_service_ecr_repo.add_lifecycle_rule(max_image_age=core.Duration.days(1))
 
-        # # Gets CoolAdmin role just for testing purposes to grant permissionst to the ECR repo 
-        # role = iam.Role.from_role_arn(
-        #     self, "Role", 
-        #     "arn:aws:iam::<ACCOUNT_NUMBER>:user/<USER_NAME>",
-        #     mutable=False
-        # )
+        # Gets CoolAdmin role just for testing purposes to grant permissionst to the ECR repo 
+        role = iam.Role.from_role_arn(
+            self, "Role", 
+            "arn:aws:iam::963786823724:user/CoolAdmin",
+            mutable=False
+        )
 
-        # # Grants CoolAdmin pull and push permissionst to the ECR repos
-        # # This is required to locally push a docker image to test the task definition
-        # single_task_ecr_repo.grant_pull_push(role)
-        # scaled_service_ecr_repo.grant_pull_push(role)
+        # Grants CoolAdmin pull and push permissionst to the ECR repos
+        # This is required to locally push a docker image to test the task definition
+        single_task_ecr_repo.grant_pull_push(role)
+        scaled_service_ecr_repo.grant_pull_push(role)
 
         single_task_container_image = ecr_assets.DockerImageAsset(
             self, "SingleTaskContainerImage",

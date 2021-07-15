@@ -1,10 +1,10 @@
 {
-  "availability-zones:account=<ACCOUNT_NUMBER>:region=eu-west-1": [
+  "availability-zones:account=963786823724:region=eu-west-1": [
     "eu-west-1a",
     "eu-west-1b",
     "eu-west-1c"
   ],
-  "availability-zones:account=<ACCOUNT_NUMBER>:region=eu-west-2": [
+  "availability-zones:account=963786823724:region=eu-west-2": [
     "eu-west-2a",
     "eu-west-2b",
     "eu-west-2c"
