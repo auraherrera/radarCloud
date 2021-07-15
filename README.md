@@ -1,7 +1,7 @@
 
 # Welcome to RadarCloud!
 
-This is an AWS CDK python project built to demonstrate how I would attempt to deploy the resources of the assessment using insfrastructure as code.
+This is an AWS CDK python project built to demonstrate how I would attempt to deploy the resources of an assessment using insfrastructure as code.
 
   **Table of Contents**
   - [Architecture implementation](#architecture-implementation)
@@ -71,7 +71,7 @@ For this implementation, all the resources that are created with retain policy s
 
 ## Disaster Recovery plan
 
-*As mentioned in the previous interview, I haven't had the chance to create a DR plan in the past, I have only implemented components of the plan designed by other. However, I have researched about it and I will add below the key components that I believe are relevant to this particular architecture design. I haven't assumed the recovery time objective nor the recovery point objective as this will be defined based on the use case by the business.*
+*I haven't had the chance to create a DR plan in the past, I have only implemented components of the plan designed by other. However, I have researched about it and I will add below the key components that I believe are relevant to this particular architecture design. I haven't assumed the recovery time objective nor the recovery point objective as this will be defined based on the use case by the business.*
 
 I decided for this design to implement a strategy that will rely on backups and Aurora read replicas as well as to replicate not only the data but the resources in a secondary region (mult-region active/active). Depending on the finantial resources, the business and data regulatory requirements, the approach can be changed from multi-region to AZs within the same region.
 
