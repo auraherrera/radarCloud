@@ -34,10 +34,11 @@ class EcrStack(core.NestedStack):
         # Defines the max image age to 1 day for test
         scaled_service_ecr_repo.add_lifecycle_rule(max_image_age=core.Duration.days(1))
 
+        role_arn = "arn:aws:iam::"+self.account+":user/CoolAdmin"
         # Gets CoolAdmin role just for testing purposes to grant permissionst to the ECR repo 
         role = iam.Role.from_role_arn(
             self, "Role", 
-            "arn:aws:iam::963786823724:user/CoolAdmin",
+            role_arn, 
             mutable=False
         )
 

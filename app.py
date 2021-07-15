@@ -19,7 +19,7 @@ app = core.App()
 # -- Additional resources (?) -> Another ELB, Route53?
 
 # IRELAND
-env_EUW1 = core.Environment(account="963786823724", region="eu-west-1")
+env_EUW1 = core.Environment(account=app.account, region="eu-west-1")
 
 # Creates the Network stack
 network_ie_stack = NetworkStack(app, "RadarCloudNetworkStackEUW1", env=env_EUW1)
@@ -36,7 +36,7 @@ radarcloud_ie_stack.add_dependency(network_ie_stack)
 # # Possible DR
 
 # # LONDON
-# env_EUW2 = core.Environment(account="963786823724", region="eu-west-2")
+# env_EUW2 = core.Environment(account=app.account, region="eu-west-2")
 
 # # Creates the Network stack
 # network_gb_stack = NetworkStack(app, "RadarCloudNetworkStackEUW2", env=env_EUW2)
