@@ -1,7 +1,7 @@
 
 # Welcome to RadarCloud!
 
-This is an AWS CDK python project built to demonstrate how I would attempt to deploy the resources of the assessment using insfrastructure as code.
+This is an AWS CDK python project built to demonstrate how I would attempt to deploy the resources of an assessment using insfrastructure as code.
 
   **Table of Contents**
   - [Architecture implementation](#architecture-implementation)
@@ -71,7 +71,7 @@ For this implementation, all the resources that are created with retain policy s
 
 ## Disaster Recovery plan
 
-*As mentioned in the previous interview, I haven't had the chance to create a DR plan in the past, I have only implemented components of the plan designed by other. However, I have researched about it and I will add below the key components that I believe are relevant to this particular architecture design. I haven't assumed the recovery time objective nor the recovery point objective as this will be defined based on the use case by the business.*
+*I haven't had the chance to create a DR plan in the past, I have only implemented components of the plan designed by other. However, I have researched about it and I will add below the key components that I believe are relevant to this particular architecture design. I haven't assumed the recovery time objective nor the recovery point objective as this will be defined based on the use case by the business.*
 
 I decided for this design to implement a strategy that will rely on backups and Aurora read replicas as well as to replicate not only the data but the resources in a secondary region (mult-region active/active). Depending on the finantial resources, the business and data regulatory requirements, the approach can be changed from multi-region to AZs within the same region.
 
@@ -101,7 +101,7 @@ I decided for this design to implement a strategy that will rely on backups and 
 * The database cluster storage can be encrypted as well providing a master key.
 
 **Dependencies**
-* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to push the docker assets to a custom repository, so I created the repositories as demostration but cdk will push the assets to the default aws-cdk/assets. Additionally, it would be better to pushed the images from a build (like in CodeBuild or Jenkins) instead of local to avoid issues regarding the CPU architectures (AMR based tasks are not supported and images created with this architecture failed on ECS Fargate - see https://github.com/aws/containers-roadmap/issues/793).
+* The images for the container definitions pushed to ECR could (or not) be deployed as part of the design although I was not able to push the docker assets to a custom repository, so I created the repositories as demostration but cdk will push the assets to the default `aws-cdk/assets`. Additionally, it would be better to pushed the images from a build (like in CodeBuild or Jenkins) instead of local to avoid issues regarding the CPU architectures (AMR based tasks are not supported and images created with this architecture failed on ECS Fargate - see https://github.com/aws/containers-roadmap/issues/793).
 
 **Security**
 * The connection between the app and data tiers were not configured as I would need more information about the requirements to handle the permissions. Potentially, the task definition of the ECS scaled service could have as environment variables the values of the database connection.
