@@ -9,6 +9,7 @@ name = "pypi"
 "aws-cdk.aws-backup" = "*"
 "aws-cdk.aws-autoscaling" = "*"
 "aws-cdk.aws-ecs" = "*"
+"aws-cdk.aws-ecs-patterns" = "*"
 
 [dev-packages]
 

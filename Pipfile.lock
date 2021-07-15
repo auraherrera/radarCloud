@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "fe8e8ccdee134c56b8535185b7e45a4454e8ee520a06edd661ab5eab913cf5f4"
+            "sha256": "d2b904513b2ce1f970e5b832881b27ac49da700037d46f68b42dd813eaae51cd"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -32,6 +32,14 @@
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
         },
+        "aws-cdk.aws-apigateway": {
+            "hashes": [
+                "sha256:306bf406bc8e91c033e61af8d251ad09bf48c130638e187b014543837c239abf",
+                "sha256:6a840c14844f606cf08e6f2bdf3d5c27e8541bbd07935c732718353412116a45"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
         "aws-cdk.aws-applicationautoscaling": {
             "hashes": [
                 "sha256:20ff9e22c5e2e7d1bd850ed1d53cc3228816fd9a6aa6b067155017eeac7d0eae",
@@ -52,6 +60,14 @@
             "hashes": [
                 "sha256:65c200553a62463b56004743c007bf6c7c29b1db2bb95f5415e60df090d92afc",
                 "sha256:c4bab400a22ee0adf93887fba2c09ce14b6d40a139cb4341962f83d74bf40236"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
+        "aws-cdk.aws-autoscaling-hooktargets": {
+            "hashes": [
+                "sha256:dda878cf671fea0f61941ab9102ccb0af6e91c0855a6bfe3456eb20a435e8931",
+                "sha256:e83fba3d1f18030db56da5ee63e46fc24937f5d841983c15a22086760350e76a"
             ],
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
@@ -80,10 +96,34 @@
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
         },
+        "aws-cdk.aws-cloudfront": {
+            "hashes": [
+                "sha256:6bb4460ac8298dab0680d906e5f0b13c90346c5ddd94ee4cb7296175479b21d7",
+                "sha256:77ace19cc75450ba679a0e6d54d33b30e8ef1e7f3921f4ab920e630c5a796cb0"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
         "aws-cdk.aws-cloudwatch": {
             "hashes": [
                 "sha256:c04ab0b6b7fbcd478336b89dfd7a6014f4ec1a804803e98ba3fb71f635ff3914",
                 "sha256:c898a1aaeaa16929bdd9fe21fd49ce04205774c8767641e5fb80099c9f159451"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
+        "aws-cdk.aws-codebuild": {
+            "hashes": [
+                "sha256:0f3531f76c972cd91b64023cec058a250553c8b508c6cf93c1780a5c8d8a992a",
+                "sha256:7a6f740e4a7cadbee79d830d3902dcf07c48102b4def6ebbca0e7148cc59ca94"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
+        "aws-cdk.aws-codecommit": {
+            "hashes": [
+                "sha256:395848fd00a371cfb90b62997f93d0d997421182355609cda9bba850125189ff",
+                "sha256:434b226f753800161d3283d1bda6094d3a770692c1895529be681273327247fd"
             ],
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
@@ -96,10 +136,26 @@
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
         },
+        "aws-cdk.aws-codepipeline": {
+            "hashes": [
+                "sha256:1fde4f487c36c0c4b2e9e6a60167ceee653e855da9886ab0c86212d58dc3df17",
+                "sha256:5c21c4c254cbd4db5fa9fe4ecf6224fea9c4be35be3b5a7bf17664feda56c623"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
         "aws-cdk.aws-codestarnotifications": {
             "hashes": [
                 "sha256:488db18ec1789064b78db1a8f9dd02a69bc9bc4b9af8010113ff8ca6718bac7a",
                 "sha256:c2726b7d657bf98611df31765a80bf0bbee2054fcde104fcf4179bd22a9aa972"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
+        "aws-cdk.aws-cognito": {
+            "hashes": [
+                "sha256:16a423c9c37cda7bce33ca6edf0213b73c053bcfcb0b969a43b1a9d5cf6c5ceb",
+                "sha256:1a6407ff7dc8aa24e28c98ffdbb9fcadf7931782a2c5721a1fd12eae5423e76c"
             ],
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
@@ -136,6 +192,22 @@
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
         },
+        "aws-cdk.aws-ecs": {
+            "hashes": [
+                "sha256:14ba25ea2b685d8a34a6ad9843efde206cf2b458e6d7c313fe7f96b1c9d387bc",
+                "sha256:ab2250d0147cd7c9b222182f7e391059461a21217e5ac4dccf46238e2d17a975"
+            ],
+            "index": "pypi",
+            "version": "==1.114.0"
+        },
+        "aws-cdk.aws-ecs-patterns": {
+            "hashes": [
+                "sha256:16337d92b7a0f9edfa64ba4f8b211e089ecaa3e6fca9e16ffbc96d8beeb99a61",
+                "sha256:8deff8b460dc277a122292d0975d954a29c8bb81d0483b487e18c865b897b9c9"
+            ],
+            "index": "pypi",
+            "version": "==1.114.0"
+        },
         "aws-cdk.aws-efs": {
             "hashes": [
                 "sha256:6eaaa396b37bdb502a9c556b76e6dad60dc7993f87c387abdef61bf8437c867c",
@@ -168,6 +240,22 @@
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
         },
+        "aws-cdk.aws-events-targets": {
+            "hashes": [
+                "sha256:8b3bd923c2859ea1b3ca4f59c29c7b6fb85837ba010aa75f585541d05af1f024",
+                "sha256:c65688b5e47ca65653002a161d91ebb2a623c5f831f6b105823d3c051ca6cb11"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
+        "aws-cdk.aws-globalaccelerator": {
+            "hashes": [
+                "sha256:8a54745e64b6dafa343bc104ad43f8b620b73b31ec5d1cb20ad04b04a702b3cd",
+                "sha256:e786be38ac4e691658a5e818ced7370e25d31354821d351333fdc851966a68c1"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
         "aws-cdk.aws-iam": {
             "hashes": [
                 "sha256:173095fa5ea5cc017ad85cb9f6d377a5b8272c913f46e801bd49aa50a2418f1a",
@@ -180,6 +268,14 @@
             "hashes": [
                 "sha256:8d568a7ec5bcfb27666a40e586432202507cea8c62e2e736ae131e502fbf70f3",
                 "sha256:d8cdca622c575cbe36472c92735add1bab24dcb14e7d340caeb2e128578aee7b"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
+        "aws-cdk.aws-kinesisfirehose": {
+            "hashes": [
+                "sha256:2d306f74d6d5496a33001e247de6747a0f589ffb614f0a1cae449f5efb220945",
+                "sha256:8d0dfe33ca9c6d28a00b0f08b37700cfd469ee312a6b1033d8ce00a5621c4ee1"
             ],
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
@@ -224,6 +320,14 @@
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
         },
+        "aws-cdk.aws-route53-targets": {
+            "hashes": [
+                "sha256:0eaeddd0f7934adb85769a61cc743628f371e5f2cc1b979a0ba97b68250ca231",
+                "sha256:74e42b8e7e3cfe56acecfcd6291c7a3cefa66083d7a229cca6170cdf384ae928"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
         "aws-cdk.aws-s3": {
             "hashes": [
                 "sha256:267cb0dbacee761948eeef26f50f26bc68ebce57c6154a23305197237d9d55ea",
@@ -256,6 +360,14 @@
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
         },
+        "aws-cdk.aws-servicediscovery": {
+            "hashes": [
+                "sha256:7731f57973b2b5c6ea8a42f00ccb9539532f6c2842602f074005f871ff512cc9",
+                "sha256:e6ee6974fe467aab94e3580b9699973634827be483a1653c30548fbd9c08cb0f"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
         "aws-cdk.aws-signer": {
             "hashes": [
                 "sha256:3907714183befebace0f94990ddfe019ba9222fdbb2c9bd85b9d14368be9a750",
@@ -272,6 +384,14 @@
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
         },
+        "aws-cdk.aws-sns-subscriptions": {
+            "hashes": [
+                "sha256:ad24e938cd2f2bef89b073db3a032c550632fa5fa114d3ba63dfb267da887048",
+                "sha256:c67569a4917b940fff1b701dc8c69b82d47249801e064ffadc7bcf822fbb9886"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
         "aws-cdk.aws-sqs": {
             "hashes": [
                 "sha256:88cbe09062ff48ce0f597013c7597e8ea05a355feba939a9c9257267db28ac0d",
@@ -284,6 +404,14 @@
             "hashes": [
                 "sha256:397f26c994031bfc624b2cca99f2d8a2eeb8fc28581161ceeca6405621a2f222",
                 "sha256:60afe25d9c23803c667e02898bcadf33d405b4a0d224e83a37b173dc0849a17c"
+            ],
+            "markers": "python_version >= '3.6'",
+            "version": "==1.114.0"
+        },
+        "aws-cdk.aws-stepfunctions": {
+            "hashes": [
+                "sha256:937b6f4780e71c904063d80f1428aa269912c6c19bed31ecc50bd4c912c5b1e4",
+                "sha256:ca4b9a046b88785c3090002203932389b27c935e78bffe7673d08946c44d09ac"
             ],
             "markers": "python_version >= '3.6'",
             "version": "==1.114.0"
