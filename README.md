@@ -32,15 +32,15 @@ On the other hand, if this same infrastructure has to be deployed in a different
 
 ### Commands to deploy the infrastructure
 
-*These were run on a MacOS having aws cdk (v1.112.0), python (v3.9.6) and pipenv (2021.5.29) installed. Additionally, docker (v20.10.7) must be running in order to push the docker assets to ECR and the processor should be Intel based (see Possible improvements > Dependencies section below).* 
+*These were run on a MacOS having aws cdk (v1.112.0), python (v3.9.6) and uv (v0.39.14) installed. Additionally, docker (v20.10.7) must be running in order to push the docker assets to ECR and the processor should be Intel based (see Possible improvements > Dependencies section below).* 
 
 1. Initialize the environment
 
-    ``` $ pipenv shell --three```
+    ``` $ uv venv```
 
 2. Install pip packages
 
-    ``` $ pipenv install ```
+    ``` $ uv sync ```
 
 3. Create the cdk bootstrap
 
