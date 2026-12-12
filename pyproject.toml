@@ -1,0 +1,21 @@
+[project]
+name = "radarcloud"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.15"
+dependencies = [
+    "aws-cdk.core",
+    "aws-cdk.aws-ec2",
+    "aws-cdk.aws-backup",
+    "aws-cdk.aws-autoscaling",
+    "aws-cdk.aws-ecs",
+    "aws-cdk.aws-ecs-patterns",
+]
+
+[project.scripts]
+radarcloud = "radarcloud:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
